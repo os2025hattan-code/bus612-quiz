@@ -1,0 +1,1481 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>مهندس أسامة | منصة الاختبارات التفاعلية - إدارة الموارد البشرية BUS 612</title>
+  <!-- خط Cairo العربي العصري -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            cairo: ['Cairo', 'sans-serif'],
+          },
+          colors: {
+            navy: {
+              900: '#0F2537',
+              800: '#16354D',
+              700: '#1E4666',
+            },
+            tealbrand: {
+              600: '#0E7490',
+              700: '#0B5E75',
+              50: '#ECFEFF',
+            },
+            goldbrand: {
+              600: '#D97706',
+              500: '#F59E0B',
+              50: '#FFFBEB',
+            },
+          },
+        },
+      },
+    };
+  </script>
+  <style>
+    body {
+      font-family: 'Cairo', sans-serif;
+      background-color: #F8FAFC;
+      color: #0F2537;
+    }
+    .fade-in {
+      animation: fadeIn 0.3s ease-in-out;
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    /* تنسيقات الطباعة لشهادة النتيجة */
+    @media print {
+      body * {
+        visibility: hidden;
+      }
+      #certificate-area, #certificate-area * {
+        visibility: visible;
+      }
+      #certificate-area {
+        position: fixed;
+        inset: 0;
+        margin: 0;
+        padding: 32px;
+        background: #ffffff !important;
+        box-shadow: none !important;
+        border: 4px double #0F2537 !important;
+      }
+      .no-print {
+        display: none !important;
+      }
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col bg-[#F8FAFC] text-[#0F2537] antialiased selection:bg-[#0E7490] selection:text-white">
+
+  <!-- الشريط العلوي للحقوق والملكية -->
+  <div class="bg-[#0F2537] text-slate-200 text-xs sm:text-sm py-2 px-4 border-b border-white/10">
+    <div class="max-w-6xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-1 text-center">
+      <span class="font-semibold text-[#F59E0B]">جميع الحقوق والملكية الفكرية محفوظة لـ مهندس أسامة © 2026</span>
+      <span class="text-slate-300">ماجستير إدارة الأعمال التنفيذي (EMBA) — مقرر إدارة الموارد البشرية BUS 612</span>
+    </div>
+  </div>
+
+  <!-- الهيدر الرئيسي -->
+  <header class="bg-gradient-to-l from-[#0F2537] via-[#15344D] to-[#0E7490] text-white shadow-lg">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 py-7 sm:py-9">
+      <div class="flex flex-col md:flex-row items-center justify-between gap-6">
+        <!-- الشعار والعنوان -->
+        <div class="flex items-center gap-4 text-center md:text-right">
+          <div class="w-16 h-16 sm:w-20 sm:h-20 rounded-2xl bg-white/10 backdrop-blur-md border border-white/20 flex items-center justify-center shadow-xl shrink-0">
+            <svg class="w-10 h-10 text-[#F59E0B]" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M12 14l9-5-9-5-9 5 9 5z" />
+              <path stroke-linecap="round" stroke-linejoin="round" d="M12 14l6.16-3.422a12.083 12.083 0 01.665 6.479A11.952 11.952 0 0012 20.055a11.952 11.952 0 00-6.824-2.998 12.078 12.078 0 01.665-6.479L12 14z" />
+            </svg>
+          </div>
+          <div>
+            <div class="inline-flex items-center gap-2 px-3 py-0.5 rounded-full bg-[#D97706]/20 border border-[#F59E0B]/40 text-[#FCD34D] text-xs font-bold mb-1.5">
+              <span>مدونة ومنصة تعليمية تفاعلية</span>
+            </div>
+            <h1 class="text-2xl sm:text-4xl font-black tracking-tight text-white">مهندس أسامة</h1>
+            <p class="text-sm sm:text-base text-slate-200 mt-1 font-medium">
+              منصة الاختبارات التفاعلية وبنك الأسئلة | مقرر إدارة الموارد البشرية (BUS 612)
+            </p>
+          </div>
+        </div>
+
+        <!-- بطاقة اسم الطالب -->
+        <div class="w-full md:w-80 bg-white/10 backdrop-blur-md border border-white/20 rounded-2xl p-4 shadow-md">
+          <label for="student-name-input" class="block text-xs font-bold text-[#FCD34D] mb-1.5">
+            اسم الطالب (اختياري — يظهر في شهادة النتيجة):
+          </label>
+          <div class="flex gap-2">
+            <input
+              id="student-name-input"
+              type="text"
+              placeholder="اكتب اسمك هنا..."
+              class="w-full rounded-xl bg-white/95 text-[#0F2537] placeholder-slate-400 px-3 py-2 text-sm font-semibold focus:outline-none focus:ring-2 focus:ring-[#F59E0B]"
+            />
+            <button
+              id="save-name-btn"
+              type="button"
+              class="px-3.5 py-2 rounded-xl bg-[#D97706] hover:bg-[#B45309] text-white text-sm font-bold transition shadow-sm shrink-0"
+            >
+              حفظ
+            </button>
+          </div>
+          <p id="student-greeting" class="text-xs text-emerald-300 mt-1.5 font-semibold hidden"></p>
+        </div>
+      </div>
+
+      <!-- إحصائيات سريعة -->
+      <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 mt-7">
+        <div class="bg-white/10 border border-white/15 rounded-xl p-3 text-center">
+          <div class="text-xl sm:text-2xl font-extrabold text-[#FCD34D]">8</div>
+          <div class="text-xs text-slate-200">محاضرات مغطاة</div>
+        </div>
+        <div class="bg-white/10 border border-white/15 rounded-xl p-3 text-center">
+          <div class="text-xl sm:text-2xl font-extrabold text-white">48</div>
+          <div class="text-xs text-slate-200">سؤالاً موضوعياً تفاعلياً</div>
+        </div>
+        <div class="bg-white/10 border border-white/15 rounded-xl p-3 text-center">
+          <div class="text-xl sm:text-2xl font-extrabold text-white">16</div>
+          <div class="text-xs text-slate-200">سؤالاً مقالياً وحالة عملية</div>
+        </div>
+        <div class="bg-white/10 border border-white/15 rounded-xl p-3 text-center">
+          <div class="text-xl sm:text-2xl font-extrabold text-[#FCD34D]">28</div>
+          <div class="text-xs text-slate-200">مختصراً ومصطلحاً إنجليزياً</div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- شريط التبويبات الرئيسية -->
+  <nav class="sticky top-0 z-30 bg-white/95 backdrop-blur-md border-b border-slate-200 shadow-sm">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6">
+      <div class="flex items-center gap-2 overflow-x-auto py-3 no-scrollbar">
+        <button
+          data-tab="quiz"
+          class="tab-btn flex items-center gap-2 px-4 sm:px-5 py-2.5 rounded-xl text-sm font-bold transition whitespace-nowrap bg-[#0F2537] text-white shadow-sm"
+        >
+          <span>📝</span>
+          <span>الاختبار التفاعلي (48 سؤالاً)</span>
+        </button>
+        <button
+          data-tab="essays"
+          class="tab-btn flex items-center gap-2 px-4 sm:px-5 py-2.5 rounded-xl text-sm font-bold transition whitespace-nowrap bg-slate-100 text-[#0F2537] hover:bg-slate-200"
+        >
+          <span>📚</span>
+          <span>الأسئلة المقالية والحالات (16)</span>
+        </button>
+        <button
+          data-tab="glossary"
+          class="tab-btn flex items-center gap-2 px-4 sm:px-5 py-2.5 rounded-xl text-sm font-bold transition whitespace-nowrap bg-slate-100 text-[#0F2537] hover:bg-slate-200"
+        >
+          <span>🔤</span>
+          <span>دليل المختصرات والمصطلحات (28)</span>
+        </button>
+      </div>
+    </div>
+  </nav>
+
+  <!-- إشعار عائم (بديل آمن عن alert) -->
+  <div id="toast-box" class="fixed bottom-5 left-5 z-50 hidden bg-[#0F2537] text-white px-4 py-3 rounded-xl shadow-xl border border-[#F59E0B]/40 text-sm font-bold fade-in"></div>
+
+  <!-- المحتوى الرئيسي -->
+  <main class="flex-1 max-w-6xl w-full mx-auto px-4 sm:px-6 py-7">
+
+    <!-- ==================== القسم الأول: الاختبار التفاعلي ==================== -->
+    <section id="tab-quiz" class="tab-panel fade-in space-y-6">
+      <!-- شريط اختيار المحاضرة -->
+      <div class="bg-white rounded-2xl p-5 shadow-sm border border-slate-200">
+        <div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
+          <div class="flex-1">
+            <label for="quiz-lecture-select" class="block text-sm font-extrabold text-[#0F2537] mb-2">
+              اختر نطاق الاختبار:
+            </label>
+            <select
+              id="quiz-lecture-select"
+              class="w-full rounded-xl border border-slate-300 bg-slate-50 px-4 py-3 text-sm font-bold text-[#0F2537] focus:outline-none focus:ring-2 focus:ring-[#0E7490]"
+            >
+              <option value="all">🌟 الاختبار الشامل (جميع المحاضرات — 48 سؤالاً موضوعياً)</option>
+            </select>
+          </div>
+          <div class="flex items-center gap-2 pt-2 md:pt-6">
+            <button
+              id="restart-quiz-btn"
+              type="button"
+              class="px-4 py-3 rounded-xl bg-amber-50 hover:bg-amber-100 text-[#D97706] border border-amber-200 text-sm font-bold transition"
+            >
+              🔄 إعادة الاختبار
+            </button>
+            <button
+              id="finish-quiz-btn"
+              type="button"
+              class="px-5 py-3 rounded-xl bg-[#0E7490] hover:bg-[#0B5E75] text-white text-sm font-bold transition shadow-sm"
+            >
+              🏆 عرض النتيجة والشهادة
+            </button>
+          </div>
+        </div>
+
+        <!-- شريط التقدم والإحصاءات اللحظية -->
+        <div class="mt-5 pt-4 border-t border-slate-100">
+          <div class="flex flex-wrap items-center justify-between gap-2 text-xs sm:text-sm font-bold mb-2">
+            <span id="quiz-progress-text" class="text-[#0F2537]">السؤال 1 من 48</span>
+            <div class="flex items-center gap-3">
+              <span class="text-emerald-700 bg-emerald-50 px-2.5 py-1 rounded-lg border border-emerald-200">
+                صحيحة: <span id="live-correct">0</span>
+              </span>
+              <span class="text-rose-700 bg-rose-50 px-2.5 py-1 rounded-lg border border-rose-200">
+                خاطئة: <span id="live-wrong">0</span>
+              </span>
+              <span class="text-[#0E7490] bg-cyan-50 px-2.5 py-1 rounded-lg border border-cyan-200">
+                تمت الإجابة: <span id="live-answered">0</span>
+              </span>
+            </div>
+          </div>
+          <div class="w-full h-3 bg-slate-100 rounded-full overflow-hidden">
+            <div id="quiz-progress-bar" class="h-full bg-gradient-to-l from-[#0E7490] to-[#D97706] transition-all duration-300" style="width: 0%"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- بطاقة السؤال الحالي -->
+      <div id="quiz-card-container" class="bg-white rounded-2xl p-5 sm:p-7 shadow-sm border border-slate-200">
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+          <span id="q-lecture-badge" class="inline-flex items-center px-3 py-1 rounded-lg bg-[#0F2537]/5 text-[#0F2537] text-xs font-extrabold"></span>
+          <span id="q-type-badge" class="inline-flex items-center px-3 py-1 rounded-lg bg-[#0E7490]/10 text-[#0E7490] text-xs font-extrabold"></span>
+        </div>
+
+        <h2 id="q-text" class="text-lg sm:text-xl font-extrabold text-[#0F2537] leading-relaxed mb-6"></h2>
+
+        <!-- خيارات الإجابة -->
+        <div id="q-options" class="grid grid-cols-1 gap-3"></div>
+
+        <!-- صندوق التغذية الراجعة والتعليل النموذجي -->
+        <div id="q-feedback" class="hidden mt-6 p-4 sm:p-5 rounded-2xl border-2 fade-in">
+          <div id="q-feedback-title" class="text-base font-extrabold mb-1.5"></div>
+          <p id="q-feedback-explanation" class="text-sm leading-relaxed font-medium"></p>
+        </div>
+
+        <!-- أزرار التنقل بين الأسئلة -->
+        <div class="flex items-center justify-between gap-3 mt-7 pt-5 border-t border-slate-100">
+          <button
+            id="prev-q-btn"
+            type="button"
+            class="px-5 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-[#0F2537] text-sm font-bold transition disabled:opacity-40 disabled:cursor-not-allowed"
+          >
+            → السؤال السابق
+          </button>
+          <button
+            id="next-q-btn"
+            type="button"
+            class="px-5 py-2.5 rounded-xl bg-[#0F2537] hover:bg-[#16354D] text-white text-sm font-bold transition disabled:opacity-40 disabled:cursor-not-allowed"
+          >
+            السؤال التالي ←
+          </button>
+        </div>
+      </div>
+
+      <!-- خريطة التنقل السريع بين الأسئلة -->
+      <div class="bg-white rounded-2xl p-5 shadow-sm border border-slate-200">
+        <div class="flex items-center justify-between mb-3">
+          <h3 class="text-sm font-extrabold text-[#0F2537]">التنقل السريع بين الأسئلة:</h3>
+          <div class="flex items-center gap-3 text-xs font-bold text-slate-500">
+            <span class="flex items-center gap-1"><span class="w-3 h-3 rounded bg-emerald-500 inline-block"></span> صحيح</span>
+            <span class="flex items-center gap-1"><span class="w-3 h-3 rounded bg-rose-500 inline-block"></span> خطأ</span>
+            <span class="flex items-center gap-1"><span class="w-3 h-3 rounded bg-slate-200 inline-block"></span> لم يُجب</span>
+          </div>
+        </div>
+        <div id="q-nav-grid" class="flex flex-wrap gap-2"></div>
+      </div>
+
+      <!-- بطاقة النتيجة النهائية والشهادة (تظهر عند إنهاء الاختبار) -->
+      <div id="certificate-area" class="hidden bg-white rounded-3xl p-6 sm:p-10 shadow-lg border-4 border-double border-[#0F2537] fade-in">
+        <div class="text-center max-w-2xl mx-auto">
+          <div class="inline-flex items-center justify-center w-16 h-16 rounded-2xl bg-[#FFFBEB] border-2 border-[#D97706] text-3xl mb-3">
+            🎓
+          </div>
+          <p class="text-xs font-extrabold tracking-wide text-[#0E7490] mb-1">منصة مهندس أسامة التعليمية — BUS 612</p>
+          <h2 class="text-2xl sm:text-3xl font-black text-[#0F2537]">شهادة إتمام الاختبار التفاعلي</h2>
+          <p class="text-sm text-slate-500 mt-1">مقرر إدارة الموارد البشرية — ماجستير إدارة الأعمال التنفيذي</p>
+
+          <div class="my-6 py-4 px-5 rounded-2xl bg-slate-50 border border-slate-200">
+            <p class="text-xs text-slate-500 font-bold">اسم الطالب / الطالبة</p>
+            <p id="cert-student-name" class="text-xl sm:text-2xl font-black text-[#0F2537] mt-1">طالب متميز</p>
+            <p id="cert-scope" class="text-xs font-bold text-[#0E7490] mt-2"></p>
+          </div>
+
+          <div class="grid grid-cols-3 gap-3 my-6">
+            <div class="p-4 rounded-2xl bg-emerald-50 border border-emerald-200">
+              <div class="text-xs font-bold text-emerald-700">الدرجة</div>
+              <div id="cert-score" class="text-xl sm:text-2xl font-black text-emerald-800 mt-1">0 / 0</div>
+            </div>
+            <div class="p-4 rounded-2xl bg-cyan-50 border border-cyan-200">
+              <div class="text-xs font-bold text-[#0E7490]">النسبة المئوية</div>
+              <div id="cert-percent" class="text-xl sm:text-2xl font-black text-[#0E7490] mt-1">0%</div>
+            </div>
+            <div class="p-4 rounded-2xl bg-amber-50 border border-amber-200">
+              <div class="text-xs font-bold text-[#D97706]">التقدير</div>
+              <div id="cert-grade" class="text-xl sm:text-2xl font-black text-[#D97706] mt-1">—</div>
+            </div>
+          </div>
+
+          <p id="cert-date" class="text-xs text-slate-400 font-semibold mb-6"></p>
+
+          <div class="border-t border-slate-200 pt-4 text-xs font-bold text-slate-500">
+            جميع الحقوق والملكية الفكرية محفوظة لـ مهندس أسامة © 2026
+          </div>
+
+          <div class="flex flex-wrap items-center justify-center gap-3 mt-6 no-print">
+            <button
+              id="print-cert-btn"
+              type="button"
+              class="px-5 py-2.5 rounded-xl bg-[#0F2537] hover:bg-[#16354D] text-white text-sm font-bold transition shadow-sm"
+            >
+              🖨️ طباعة / حفظ الشهادة PDF
+            </button>
+            <button
+              id="copy-result-btn"
+              type="button"
+              class="px-5 py-2.5 rounded-xl bg-[#0E7490] hover:bg-[#0B5E75] text-white text-sm font-bold transition shadow-sm"
+            >
+              📋 نسخ ملخص النتيجة للمشاركة
+            </button>
+            <button
+              id="back-to-quiz-btn"
+              type="button"
+              class="px-5 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-[#0F2537] text-sm font-bold transition"
+            >
+              العودة لمراجعة الأسئلة
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== القسم الثاني: الأسئلة المقالية والحالات العملية ==================== -->
+    <section id="tab-essays" class="tab-panel hidden fade-in space-y-6">
+      <div class="bg-white rounded-2xl p-5 shadow-sm border border-slate-200 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+        <div>
+          <h2 class="text-lg font-black text-[#0F2537]">الأسئلة المقالية والحالات العملية (16 سؤالاً وحالة)</h2>
+          <p class="text-xs sm:text-sm text-slate-500 mt-0.5">تدرّب على كتابة إجابتك بنفسك ثم قارنها بالإجابة النموذجية والمثال التوضيحي.</p>
+        </div>
+        <select
+          id="essay-lecture-filter"
+          class="rounded-xl border border-slate-300 bg-slate-50 px-4 py-2.5 text-sm font-bold text-[#0F2537] focus:outline-none focus:ring-2 focus:ring-[#0E7490]"
+        >
+          <option value="all">جميع المحاضرات (16 سؤالاً وحالة)</option>
+        </select>
+      </div>
+
+      <div id="essays-list" class="space-y-5"></div>
+    </section>
+
+    <!-- ==================== القسم الثالث: دليل المختصرات والمصطلحات ==================== -->
+    <section id="tab-glossary" class="tab-panel hidden fade-in space-y-6">
+      <div class="bg-white rounded-2xl p-5 shadow-sm border border-slate-200">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+          <div>
+            <h2 class="text-lg font-black text-[#0F2537]">دليل المختصرات والمصطلحات الإنجليزية</h2>
+            <p class="text-xs sm:text-sm text-slate-500 mt-0.5">ابحث فوراً بالمختصر الإنجليزي أو الصيغة الكاملة أو المعنى بالعربية.</p>
+          </div>
+          <div class="relative w-full sm:w-80">
+            <input
+              id="glossary-search"
+              type="text"
+              placeholder="ابحث مثل: SMART أو ROI أو كفاءة..."
+              class="w-full rounded-xl border border-slate-300 bg-slate-50 px-4 py-2.5 text-sm font-semibold text-[#0F2537] focus:outline-none focus:ring-2 focus:ring-[#0E7490]"
+            />
+          </div>
+        </div>
+      </div>
+
+      <div id="glossary-grid" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
+    </section>
+
+  </main>
+
+  <!-- التذييل (Footer) -->
+  <footer class="bg-[#0F2537] text-slate-300 mt-12 border-t-4 border-[#D97706]">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 py-7 text-center space-y-2">
+      <p class="text-base font-extrabold text-white">مهندس أسامة — منصة الاختبارات التفاعلية وبنك الأسئلة</p>
+      <p class="text-xs sm:text-sm text-[#FCD34D] font-bold">
+        جميع الحقوق والملكية الفكرية محفوظة لـ مهندس أسامة © 2026 - أُعدت هذه المنصة خصيصاً لخدمة الطلاب
+      </p>
+      <p class="text-xs text-slate-400">مقرر إدارة الموارد البشرية (BUS 612) — ماجستير إدارة الأعمال التنفيذي</p>
+    </div>
+  </footer>
+
+  <script>
+    // =========================================================================
+    // 1. البيانات الكاملة للمقرر (المختصرات + 8 محاضرات = 64 سؤالاً)
+    // =========================================================================
+
+    const GLOSSARY_DATA = [
+      { term: "TNA", full: "Training Needs Analysis", ar: "تحليل الاحتياجات التدريبية" },
+      { term: "ADDIE", full: "Analyze, Design, Develop, Implement, Evaluate", ar: "التحليل، والتصميم، والتطوير، والتنفيذ، والتقييم (نموذج تصميم التدريب)" },
+      { term: "KPIs", full: "Key Performance Indicators", ar: "مؤشرات الأداء الرئيسة" },
+      { term: "ROI", full: "Return on Investment", ar: "العائد على الاستثمار" },
+      { term: "PMP", full: "Project Management Professional", ar: "شهادة محترف إدارة المشاريع" },
+      { term: "LMS", full: "Learning Management System", ar: "نظام إدارة التعلم" },
+      { term: "SMART", full: "Specific, Measurable, Achievable, Relevant, Time-bound", ar: "محدد، وقابل للقياس، وقابل للتحقيق، وذو صلة، ومرتبط بإطار زمني" },
+      { term: "MBO", full: "Management by Objectives", ar: "الإدارة بالأهداف" },
+      { term: "BARS", full: "Behaviorally Anchored Rating Scales", ar: "مقاييس التقدير المرتكزة على السلوك" },
+      { term: "SBI", full: "Situation, Behavior, Impact", ar: "الموقف، والسلوك، والأثر (نموذج لتقديم التغذية الراجعة)" },
+      { term: "GROW", full: "Goal, Reality, Options, Will", ar: "الهدف، والواقع، والخيارات، والإرادة (نموذج للتوجيه والإرشاد)" },
+      { term: "E × I × V", full: "Expectancy × Instrumentality × Valence", ar: "التوقع × الوسيلية × الجاذبية (نظرية التوقع لفروم)" },
+      { term: "STAR", full: "Situation, Task, Action, Result", ar: "الموقف، والمهمة، والإجراء، والنتيجة (أسلوب للإجابة عن الأسئلة السلوكية)" },
+      { term: "PAQ", full: "Position Analysis Questionnaire", ar: "استبيان تحليل المنصب" },
+      { term: "SWOT", full: "Strengths, Weaknesses, Opportunities, Threats", ar: "نقاط القوة، ونقاط الضعف، والفرص، والتهديدات" },
+      { term: "PEST", full: "Political, Economic, Social, Technological", ar: "العوامل السياسية، والاقتصادية، والاجتماعية، والتقنية" },
+      { term: "HPWS", full: "High-Performance Work System", ar: "نظام العمل عالي الأداء" },
+      { term: "9-Box Grid", full: "Nine-Box Grid (Performance × Potential)", ar: "مصفوفة المربعات التسعة (الأداء × الإمكانات)" },
+      { term: "Red Circle Rates", full: "Red Circle Rates", ar: "أجور «الدائرة الحمراء»: أجور تزيد على الحد الأعلى لنطاق الدرجة" },
+      { term: "Horn Effect", full: "Horn Effect", ar: "تأثير القرن: تعميم صفة سلبية واحدة على كل جوانب التقييم" },
+      { term: "Recency Bias", full: "Recency Bias", ar: "خطأ الاسترجاع الأخير: الحكم على آخر الأحداث فقط" },
+      { term: "Merit Pay / Bonus", full: "Merit Pay / Bonus", ar: "علاوة الجدارة: زيادة دائمة في الراتب الأساسي / المكافأة: مبلغ يدفع مرة واحدة" },
+      { term: "Straight Piece-Rate", full: "Straight Piece-Rate", ar: "الأجر بالقطعة الصرف بلا حد أدنى مضمون" },
+      { term: "Free Riders", full: "Free Riders", ar: "المتطفلون: أعضاء فريق ينالون الحافز دون جهد مماثل" },
+      { term: "Turnover Rate / Cost per Hire / Time to Fill", full: "مؤشرات الموارد البشرية", ar: "معدل دوران العمل / تكلفة التعيين الواحد / زمن ملء الوظيفة الشاغرة" },
+      { term: "Say, Stay, Strive", full: "Say, Stay, Strive", ar: "قُل، ابقَ، اسعَ (مؤشر مشاركة الموظفين)" },
+      { term: "Career Development", full: "Career Development", ar: "التطوير المهني" },
+      { term: "Exit / Stay Interview", full: "Exit Interview / Stay Interview", ar: "مقابلة المغادرة / مقابلة البقاء" }
+    ];
+
+    const LECTURES = [
+      { id: "lec4", title: "المحاضرتان الثالثة والرابعة: التدريب والتطوير" },
+      { id: "lec5", title: "المحاضرة الخامسة: تقييم الأداء والتغذية الراجعة" },
+      { id: "lec6", title: "المحاضرة السادسة: إدارة التعويضات والمزايا" },
+      { id: "lec7", title: "المحاضرة السابعة: الأجر مقابل الأداء والحوافز المالية" },
+      { id: "lec8", title: "المحاضرة الثامنة: إجراء المقابلات مع المرشحين" },
+      { id: "lec9", title: "المحاضرة التاسعة: تحليل الوظيفة وعملية إدارة المواهب" },
+      { id: "lec10", title: "المحاضرة العاشرة: المفاهيم الاستراتيجية والأهداف" },
+      { id: "lec11", title: "المحاضرة الحادية عشرة: إدارة المسار الوظيفي" }
+    ];
+
+    // 48 سؤالاً موضوعياً (3 صح/خطأ + 3 اختيار من متعدد لكل محاضرة)
+    const OBJECTIVE_QUESTIONS = [
+      // --- المحاضرتان 3 و 4 ---
+      {
+        id: 1, lectureId: "lec4", type: "صح / خطأ",
+        question: "يتدرج تحليل الاحتياجات التدريبية (TNA) من تحليل المنظمة إلى تحليل المهام ثم تحليل الفرد.",
+        options: ["صح", "خطأ"], correct: 0,
+        explanation: "الهدف تحديد الفجوة بين الأداء الحالي والمطلوب، والتمييز بين نقص القدرة ونقص الدافعية."
+      },
+      {
+        id: 2, lectureId: "lec4", type: "صح / خطأ",
+        question: "الرضا العالي للمتدربين في المستوى الأول من نموذج كيركباتريك دليل كافٍ على حدوث التعلم.",
+        options: ["صح", "خطأ"], correct: 1,
+        explanation: "الرضا (ردة الفعل) لا يعني التعلم، فالتعلم يُقاس في المستوى الثاني باختبار قبلي وبعدي."
+      },
+      {
+        id: 3, lectureId: "lec4", type: "صح / خطأ",
+        question: "وفق نموذج 70-20-10 يأتي 70% من التعلم من التدريب الرسمي في القاعات.",
+        options: ["صح", "خطأ"], correct: 1,
+        explanation: "70% من العمل الفعلي والمشاريع، و20% من الآخرين والإرشاد، و10% فقط من التدريب الرسمي."
+      },
+      {
+        id: 4, lectureId: "lec4", type: "اختيار من متعدد",
+        question: "الترتيب الصحيح لمراحل نموذج ADDIE هو:",
+        options: [
+          "أ) تحليل، تصميم، تطوير، تنفيذ، تقييم",
+          "ب) تصميم، تحليل، تنفيذ، تطوير، تقييم",
+          "ج) تحليل، تطوير، تصميم، تقييم، تنفيذ",
+          "د) تخطيط، تنظيم، توظيف، قيادة، رقابة"
+        ],
+        correct: 0,
+        explanation: "ADDIE = Analyze, Design, Develop, Implement, Evaluate، والخيار الأخير وظائف العملية الإدارية."
+      },
+      {
+        id: 5, lectureId: "lec4", type: "اختيار من متعدد",
+        question: "قياس أثر التدريب على مؤشرات الأعمال (انخفاض الشكاوى وارتفاع المبيعات) يمثل في نموذج كيركباتريك المستوى:",
+        options: [
+          "أ) الأول: ردة الفعل",
+          "ب) الثاني: التعلم",
+          "ج) الثالث: السلوك",
+          "د) الرابع: النتائج"
+        ],
+        correct: 3,
+        explanation: "المستوى الرابع يقيس الأثر على الأعمال بمؤشرات الأداء الرئيسة (KPIs)."
+      },
+      {
+        id: 6, lectureId: "lec4", type: "اختيار من متعدد",
+        question: "برنامج تدريبي كلفته 300,000 ريال وحقق عائداً مالياً قدره 1,320,000 ريال؛ فيكون العائد على الاستثمار (ROI):",
+        options: ["أ) 340%", "ب) 440%", "ج) 1020%", "د) 77%"],
+        correct: 0,
+        explanation: "ROI = [(1,320,000 - 300,000) ÷ 300,000] × 100 = 340%."
+      },
+
+      // --- المحاضرة 5 ---
+      {
+        id: 7, lectureId: "lec5", type: "صح / خطأ",
+        question: "يعني حرف M في الأهداف الذكية (SMART) أن يكون الهدف قابلاً للقياس الكمي أو النوعي.",
+        options: ["صح", "خطأ"], correct: 0,
+        explanation: "SMART = محدد، قابل للقياس (Measurable)، قابل للتحقيق، ذو صلة، مرتبط بإطار زمني."
+      },
+      {
+        id: 8, lectureId: "lec5", type: "صح / خطأ",
+        question: "تأثير الهالة هو منح الموظف تقديراً منخفضاً في جميع الجوانب بسبب صفة سلبية واحدة.",
+        options: ["صح", "خطأ"], correct: 1,
+        explanation: "هذا تأثير القرن (Horn Effect)؛ أما الهالة فتعميم صفة إيجابية واحدة على جميع جوانب التقييم."
+      },
+      {
+        id: 9, lectureId: "lec5", type: "صح / خطأ",
+        question: "يُعالج خطأ الاسترجاع الأخير (Recency Bias) بملف أداء مستمر يوثّق السلوك طوال فترة التقييم.",
+        options: ["صح", "خطأ"], correct: 0,
+        explanation: "التقييم السنوي الوحيد يفتح باب الحكم على آخر الأحداث فقط، والتوثيق المستمر يعالجه."
+      },
+      {
+        id: 10, lectureId: "lec5", type: "اختيار من متعدد",
+        question: "نموذج التغذية الراجعة الذي يصف الموقف ثم السلوك ثم أثره هو:",
+        options: ["أ) MBO", "ب) SBI", "ج) BARS", "د) GROW"],
+        correct: 1,
+        explanation: "SBI = الموقف (Situation)، السلوك (Behavior)، الأثر (Impact)، ويحوّل النقد إلى دافع للتحسين."
+      },
+      {
+        id: 11, lectureId: "lec5", type: "اختيار من متعدد",
+        question: "منح المديرين 78% من موظفيهم تقدير «جيد» لتجنب الصراع يعكس:",
+        options: [
+          "أ) تأثير الهالة",
+          "ب) النزعة المركزية وتحيز التساهل",
+          "ج) خطأ التشابه",
+          "د) تأثير القرن"
+        ],
+        correct: 1,
+        explanation: "تجميع التقديرات حول الوسط لتجنب المواجهة نزعة مركزية وتساهل يُفقد التقييم قيمته."
+      },
+      {
+        id: 12, lectureId: "lec5", type: "اختيار من متعدد",
+        question: "أسلوب التقييم الذي يجمع آراء المدير والزملاء والمرؤوسين والعملاء هو:",
+        options: [
+          "أ) سلم التقدير البياني",
+          "ب) الإدارة بالأهداف (MBO)",
+          "ج) التقييم 360 درجة",
+          "د) مقاييس التقدير السلوكية (BARS)"
+        ],
+        correct: 2,
+        explanation: "التقييم 360 درجة يكوّن صورة شاملة من جميع الاتجاهات، ويناسب القيادات مع ضمان السرية وتدريب المقيمين."
+      },
+
+      // --- المحاضرة 6 ---
+      {
+        id: 13, lectureId: "lec6", type: "صح / خطأ",
+        question: "التأمين الصحي والإجازات المدفوعة وبرامج التقاعد من المدفوعات المالية المباشرة.",
+        options: ["صح", "خطأ"], correct: 1,
+        explanation: "هي مدفوعات غير مباشرة (مزايا)؛ أما المباشرة فالأجور والرواتب والحوافز والعمولات والمكافآت."
+      },
+      {
+        id: 14, lectureId: "lec6", type: "صح / خطأ",
+        question: "العدالة الخارجية مقارنة أجر الوظيفة بالسوق، والعدالة الداخلية مقارنة أجرها بوظائف أخرى داخل المنشأة نفسها.",
+        options: ["صح", "خطأ"], correct: 0,
+        explanation: "وفق نظرية العدالة لآدمز (1963) توجد أربعة أنواع: خارجية، داخلية، فردية، إجرائية."
+      },
+      {
+        id: 15, lectureId: "lec6", type: "صح / خطأ",
+        question: "المعدلات ذات الدائرة الحمراء (Red Circle Rates) أجور تقع فوق الحد الأعلى لنطاق درجتها.",
+        options: ["صح", "خطأ"], correct: 0,
+        explanation: "تعالج بعدم خفض الأجر الحالي وتجميد الزيادات أو صرف مكافأة لمرة واحدة أو النقل لوظيفة أعلى قيمة."
+      },
+      {
+        id: 16, lectureId: "lec6", type: "اختيار من متعدد",
+        question: "موظفان في الوظيفة نفسها والشركة نفسها، يتقاضى أحدهما 12,000 ريال والآخر 9,000 ريال بسبب تاريخ التعيين؛ نوع الخلل:",
+        options: [
+          "أ) انعدام العدالة الخارجية",
+          "ب) انعدام العدالة الفردية",
+          "ج) انعدام العدالة الإجرائية",
+          "د) القيمة المماثلة"
+        ],
+        correct: 1,
+        explanation: "العدالة الفردية مقارنة أجر الفرد بزملائه في الوظيفة نفسها."
+      },
+      {
+        id: 17, lectureId: "lec6", type: "اختيار من متعدد",
+        question: "في طريقة النقاط، عامل «تعقيد الوظيفة» وزنه 600 نقطة، وحصلت الوظيفة على الدرجة 3 من 5؛ فتكون نقاطها:",
+        options: ["أ) 360 نقطة", "ب) 600 نقطة", "ج) 180 نقطة", "د) 300 نقطة"],
+        correct: 0,
+        explanation: "النقاط = 600 × (3 ÷ 5) = 360 نقطة."
+      },
+      {
+        id: 18, lectureId: "lec6", type: "اختيار من متعدد",
+        question: "الدفع للموظف مقابل ما يمتلكه من معارف ومهارات وكفاءات لا مقابل مسماه الوظيفي يُسمّى:",
+        options: [
+          "أ) توسيع النطاقات",
+          "ب) الأجر القائم على الكفاءات",
+          "ج) القيمة المماثلة",
+          "د) الحوافز طويلة الأجل"
+        ],
+        correct: 1,
+        explanation: "الأجر القائم على الكفاءات يدفع للمهارة لا للمسمى ويشجع التعاون."
+      },
+
+      // --- المحاضرة 7 ---
+      {
+        id: 19, lectureId: "lec7", type: "صح / خطأ",
+        question: "وفق نظرية التوقع لفروم، الدافعية = التوقع + الوسيلية + الجاذبية.",
+        options: ["صح", "خطأ"], correct: 1,
+        explanation: "المعادلة ضرب لا جمع (E × I × V)، فإذا كان أي متغير صفراً انعدمت الدافعية."
+      },
+      {
+        id: 20, lectureId: "lec7", type: "صح / خطأ",
+        question: "علاوة الجدارة (Merit Pay) تصبح جزءاً دائماً من الراتب الأساسي، بخلاف المكافأة (Bonus) التي تُدفع مرة واحدة.",
+        options: ["صح", "خطأ"], correct: 0,
+        explanation: "وهذا ما يميز علاوة الجدارة عن المكافأة."
+      },
+      {
+        id: 21, lectureId: "lec7", type: "صح / خطأ",
+        question: "الأجر بالقطعة الصرف (Straight Piece-Rate) يضمن للعامل حداً أدنى للأجر.",
+        options: ["صح", "خطأ"], correct: 1,
+        explanation: "الأجر بالقطعة المضمون هو الذي يضمن حداً أدنى، أما الصرف فلا يضمنه."
+      },
+      {
+        id: 22, lectureId: "lec7", type: "اختيار من متعدد",
+        question: "في خطة سكانلون، يتقاسم الموظفون من الوفورات المحققة نسبة:",
+        options: ["أ) 25%", "ب) 50%", "ج) 75%", "د) 100%"],
+        correct: 2,
+        explanation: "الموظفون 75% والشركة 25%، وهي النموذج الأصلي لتقاسم المكاسب منذ 1937."
+      },
+      {
+        id: 23, lectureId: "lec7", type: "اختيار من متعدد",
+        question: "النسبة النموذجية للراتب الأساسي في الخطة المركبة لمندوبي المبيعات هي:",
+        options: ["أ) 20-30%", "ب) 40-50%", "ج) 60-70%", "د) 80-90%"],
+        correct: 2,
+        explanation: "التوزيع النموذجي 60-70% راتب أساسي و30-40% حوافز متغيرة."
+      },
+      {
+        id: 24, lectureId: "lec7", type: "اختيار من متعدد",
+        question: "المشكلة الرئيسية في حوافز الفرق هي:",
+        options: [
+          "أ) التكلفة العالية",
+          "ب) صعوبة القياس",
+          "ج) ظاهرة المتطفلين (Free Riders)",
+          "د) رفض الموظفين"
+        ],
+        correct: 2,
+        explanation: "المتطفلون يتقاضون مثل المجتهدين مما يثبط الأداء العالي."
+      },
+
+      // --- المحاضرة 8 ---
+      {
+        id: 25, lectureId: "lec8", type: "صح / خطأ",
+        question: "المقابلة المهيكلة أكثر اتساقاً وموثوقية وصدقاً من المقابلة غير المهيكلة.",
+        options: ["صح", "خطأ"], correct: 0,
+        explanation: "يُطرح فيها السؤال نفسه على جميع المتقدمين وترتبط بالوظيفة وتقلل التحيز وتصمد أمام الطعون القانونية."
+      },
+      {
+        id: 26, lectureId: "lec8", type: "صح / خطأ",
+        question: "السؤال «ماذا كنت ستفعل لو...؟» من أسئلة المقابلة السلوكية.",
+        options: ["صح", "خطأ"], correct: 1,
+        explanation: "هذا سؤال موقفي عن موقف افتراضي؛ أما السلوكي فيسأل «حدّثني عن مرة فعلت فيها...»."
+      },
+      {
+        id: 27, lectureId: "lec8", type: "صح / خطأ",
+        question: "خطأ التباين يعني أن مرشحاً متوسطاً قد يبدو أفضل إذا قوبل بعد عدة مرشحين ضعاف.",
+        options: ["صح", "خطأ"], correct: 0,
+        explanation: "ترتيب مقابلة المرشحين يؤثر في تقييمهم."
+      },
+      {
+        id: 28, lectureId: "lec8", type: "اختيار من متعدد",
+        question: "في تقنية STAR تمثل A:",
+        options: [
+          "أ) الموقف",
+          "ب) المهمة",
+          "ج) الإجراء الفعلي الذي اتخذه المرشح",
+          "د) النتيجة"
+        ],
+        correct: 2,
+        explanation: "S الموقف، T المهمة، A الإجراء، R النتيجة."
+      },
+      {
+        id: 29, lectureId: "lec8", type: "اختيار من متعدد",
+        question: "وفق أحد الباحثين، نسبة القائمين بالمقابلة الذين كوّنوا رأيهم قبل بدء المقابلة أصلاً:",
+        options: ["أ) 25%", "ب) 50%", "ج) 85%", "د) 10%"],
+        correct: 2,
+        explanation: "85% وهذا خطأ الانطباعات الأولى والأحكام المتسرعة."
+      },
+      {
+        id: 30, lectureId: "lec8", type: "اختيار من متعدد",
+        question: "المقابلة التي تستخدم أسئلة فظة عمداً للكشف عن تحمل الضغط هي:",
+        options: [
+          "أ) الموقفية",
+          "ب) الإجهادية",
+          "ج) المرتبطة بالوظيفة",
+          "د) السلوكية"
+        ],
+        correct: 1,
+        explanation: "الإجهادية وتتطلب قائم مقابلة ماهراً وواثقاً."
+      },
+
+      // --- المحاضرة 9 ---
+      {
+        id: 31, lectureId: "lec9", type: "صح / خطأ",
+        question: "الوصف الوظيفي هو الوثيقة التي تحدد نوع الأشخاص الذين ينبغي توظيفهم للوظيفة.",
+        options: ["صح", "خطأ"], correct: 1,
+        explanation: "هذه المواصفة الوظيفية؛ أما الوصف فيحدد ما تتطلبه الوظيفة من واجبات ومسؤوليات وظروف."
+      },
+      {
+        id: 32, lectureId: "lec9", type: "صح / خطأ",
+        question: "يتكون استبيان تحليل المنصب (PAQ) من 194 بنداً موزعة على خمسة أنشطة أساسية.",
+        options: ["صح", "خطأ"], correct: 0,
+        explanation: "يقرر المحلل انطباق كل بند ودرجته من 1 إلى 5، ويسهل مقارنة الوظائف كمياً لأغراض الأجور."
+      },
+      {
+        id: 33, lectureId: "lec9", type: "صح / خطأ",
+        question: "المقابلة المباشرة طريقة مناسبة لتحليل الوظائف التي يغلب عليها النشاط العقلي كوظيفة المحامي، أما الملاحظة فغير مناسبة لها.",
+        options: ["صح", "خطأ"], correct: 0,
+        explanation: "الملاحظة تناسب الأنشطة الجسدية القابلة للمراقبة."
+      },
+      {
+        id: 34, lectureId: "lec9", type: "اختيار من متعدد",
+        question: "الخطوة الأولى في إجراء تحليل الوظيفة هي:",
+        options: [
+          "أ) اختيار مناصب تمثيلية",
+          "ب) التحقق من المعلومات",
+          "ج) تحديد الاستخدام الذي ستوظف له المعلومات",
+          "د) كتابة الوصف الوظيفي"
+        ],
+        correct: 2,
+        explanation: "الخطوات الست تبدأ بتحديد الاستخدام ثم مراجعة المعلومات الخلفية، اختيار مناصب تمثيلية، التحليل الفعلي، التحقق، كتابة الوصف والمواصفة."
+      },
+      {
+        id: 35, lectureId: "lec9", type: "اختيار من متعدد",
+        question: "مشكلة «ردّ الفعل» في الملاحظة المباشرة تعني:",
+        options: [
+          "أ) رفض الموظف المشاركة",
+          "ب) تغيّر سلوك العامل لأنه مراقب",
+          "ج) تأخر المشرف",
+          "د) إغفال المهام العرضية"
+        ],
+        correct: 1,
+        explanation: "تغيّر سلوك العامل لأنه مراقب، لذا تُدعم الملاحظة بالمقابلة."
+      },
+      {
+        id: 36, lectureId: "lec9", type: "اختيار من متعدد",
+        question: "أنسب طريقة لمقارنة الوظائف كمياً لأغراض الأجور هي:",
+        options: [
+          "أ) المقابلة غير المنظمة",
+          "ب) اليوميات",
+          "ج) استبيان تحليل المنصب (PAQ)",
+          "د) الملاحظة المباشرة"
+        ],
+        correct: 2,
+        explanation: "PAQ يوفر تقييمات عددية دقيقة لمقارنة الوظائف."
+      },
+
+      // --- المحاضرة 10 ---
+      {
+        id: 37, lectureId: "lec10", type: "صح / خطأ",
+        question: "تبدأ الخطوات السبع للإدارة الاستراتيجية بتحديد العمل الحالي، ثم التدقيق الداخلي والخارجي، وتنتهي بالتقييم.",
+        options: ["صح", "خطأ"], correct: 0,
+        explanation: "الخطوات: تحديد العمل الحالي، التدقيق SWOT وPEST، صياغة الاتجاه الجديد، تحديد الأهداف، صياغة الاستراتيجيات، التنفيذ، التقييم."
+      },
+      {
+        id: 38, lectureId: "lec10", type: "صح / خطأ",
+        question: "بيان الرسالة يصف الصورة المستقبلية المرغوبة للمنظمة، بينما تصف الرؤية الغرض الحالي لها ونشاطها.",
+        options: ["صح", "خطأ"], correct: 1,
+        explanation: "العكس: الرؤية صورة المنظمة المستقبلية المرغوبة، والرسالة غرضها الحالي ونشاطها وقيمها."
+      },
+      {
+        id: 39, lectureId: "lec10", type: "صح / خطأ",
+        question: "نظام العمل عالي الأداء (HPWS) ممارسة واحدة مميزة تكفي وحدها لرفع الأداء.",
+        options: ["صح", "خطأ"], correct: 1,
+        explanation: "HPWS حزمة متكاملة من سبع ممارسات تعمل معاً."
+      },
+      {
+        id: 40, lectureId: "lec10", type: "اختيار من متعدد",
+        question: "اعتماد الشركة على تقديم أقل تكلفة في الصناعة، كما في Walmart وبنده، يمثل الاستراتيجية التنافسية:",
+        options: ["أ) التمايز", "ب) التركيز", "ج) قيادة التكلفة", "د) التنويع"],
+        correct: 2,
+        explanation: "قيادة التكلفة تعني أقل تكلفة في الصناعة، بينما التنويع من استراتيجيات الشركة لا التنافسية."
+      },
+      {
+        id: 41, lectureId: "lec10", type: "اختيار من متعدد",
+        question: "أي مؤشرات الموارد البشرية التالية يُحسب بقسمة تكلفة التعيين على عدد المعينين؟",
+        options: [
+          "أ) معدل الدوران (Turnover Rate)",
+          "ب) تكلفة التعيين (Cost per Hire)",
+          "ج) زمن ملء الوظيفة (Time to Fill)",
+          "د) ساعات التدريب (Training Hours)"
+        ],
+        correct: 1,
+        explanation: "تكلفة التعيين = تكلفة التعيين الإجمالية ÷ عدد المعينين."
+      },
+      {
+        id: 42, lectureId: "lec10", type: "اختيار من متعدد",
+        question: "يُقاس مستوى مشاركة الموظفين بمؤشر مختصر من ثلاثة أسئلة ربع سنوي هو:",
+        options: [
+          "أ) قُل، ابقَ، اسعَ (Say, Stay, Strive)",
+          "ب) SWOT",
+          "ج) PEST",
+          "د) ADDIE"
+        ],
+        correct: 0,
+        explanation: "Say هل يوصي بالشركة؟ Stay هل يتوقع البقاء سنتين فأكثر؟ Strive هل يتجاوز المطلوب؟"
+      },
+
+      // --- المحاضرة 11 ---
+      {
+        id: 43, lectureId: "lec11", type: "صح / خطأ",
+        question: "التطوير المهني (Career Development) هو مجموعة الوظائف التي يشغلها الفرد عبر سنوات حياته العملية.",
+        options: ["صح", "خطأ"], correct: 1,
+        explanation: "هذا تعريف المسار المهني (Career)؛ أما التطوير المهني فسلسلة أنشطة مستمرة لاستكشاف وبناء المسار."
+      },
+      {
+        id: 44, lectureId: "lec11", type: "صح / خطأ",
+        question: "العقد النفسي هو التوقعات غير المكتوبة المتبادلة بين الموظف وصاحب العمل، وانكساره يرفع احتمال مغادرة الموظف.",
+        options: ["صح", "خطأ"], correct: 0,
+        explanation: "حين تخلف المنظمة وعودها بالتطوير والتقدير ينكسر العقد النفسي ويرتفع الدوران."
+      },
+      {
+        id: 45, lectureId: "lec11", type: "صح / خطأ",
+        question: "«مقابلة البقاء» تُجرى بعد مغادرة الموظف لفهم سبب رحيله.",
+        options: ["صح", "خطأ"], correct: 1,
+        explanation: "تلك مقابلة المغادرة (Exit Interview)؛ أما مقابلة البقاء (Stay Interview) فتجرى مع الموظفين الحاليين لمعرفة ما يبقيهم."
+      },
+      {
+        id: 46, lectureId: "lec11", type: "اختيار من متعدد",
+        question: "وفق نظرية هولاند للتوجهات المهنية، من ينجذب إلى العمل الاجتماعي ومساعدة الآخرين يُصنّف ضمن التوجه:",
+        options: ["أ) الواقعي", "ب) التحقيقي", "ج) الاجتماعي", "د) التقليدي"],
+        correct: 2,
+        explanation: "التوجهات الستة: الواقعي، التحقيقي، الفني، الاجتماعي، المبادر، التقليدي."
+      },
+      {
+        id: 47, lectureId: "lec11", type: "اختيار من متعدد",
+        question: "أي مما يلي ليس من محاور النهج الشامل للاحتفاظ بالموظفين؟",
+        options: [
+          "أ) زيادة الأجور",
+          "ب) التوظيف الذكي",
+          "ج) مناقشة المسارات المهنية",
+          "د) إلغاء مقابلات المغادرة"
+        ],
+        correct: 3,
+        explanation: "مقابلات المغادرة أداة تشخيص لا تُلغى."
+      },
+      {
+        id: 48, lectureId: "lec11", type: "اختيار من متعدد",
+        question: "وفق توزيع أسباب ترك العمل في المحاضرة، أعلى الأسباب المحددة نسبة هو:",
+        options: [
+          "أ) التعويضات والمزايا (9%)",
+          "ب) التطوير الوظيفي (22%)",
+          "ج) سلوك الإدارة (11%)",
+          "د) الرفاهية (9%)"
+        ],
+        correct: 1,
+        explanation: "التطوير الوظيفي 22%، ثم التوازن بين العمل والحياة 12%، وسلوك الإدارة 11%، والتعويضات 9%، والرفاهية 9%."
+      }
+    ];
+
+    // 16 سؤالاً مقالياً وحالة عملية
+    const ESSAY_QUESTIONS = [
+      // lec4
+      {
+        id: "e1", lectureId: "lec4", badge: "سؤال حلّل",
+        title: "تحليل فشل الإنفاق التدريبي (600,000 وحدة نقدية)",
+        prompt: "حلّل لماذا لم يحقق إنفاق شركة 600,000 وحدة نقدية على التدريب نتائج، مع شكوى 92% من المغادرين من قلة فرص التطوير.",
+        answer: [
+          "التشخيص: التدريب لم يُبنَ على تحليل احتياجات فعلي (TNA) فكان تدريباً من أجل التدريب.",
+          "مستويات التحليل الغائبة: احتياج المنظمة (العقود الحكومية)، والمهام (إدارة المشاريع)، والأفراد (الفجوة في شهادات PMP).",
+          "غياب القياس: لم يُقس الأثر بنموذج كيركباتريك فلم يُكتشف الخلل مبكراً.",
+          "النتيجة: هدر الموارد وبقاء الفجوة وارتفاع الدوران وخسارة العقود."
+        ],
+        example: "توجيه الميزانية لتأهيل عدد محدد من المهندسين لشهادة PMP وقياس الأثر بعدد العقود المكتسبة بعد عام، لا بعدد الدورات المنفذة."
+      },
+      {
+        id: "e2", lectureId: "lec4", badge: "سؤال قارن",
+        title: "المقارنة بين أساليب التدريب الأربعة",
+        prompt: "قارن بين أساليب التدريب الصفي، والتعلم الإلكتروني، والمحاكاة، والإرشاد المهني، من حيث المناسبة والمزايا.",
+        answer: [
+          "الصفي: تفاعل مباشر ونقاش، يناسب المهارات السلوكية والمجموعات الصغيرة.",
+          "الإلكتروني: مرن وقليل التكلفة لأعداد كبيرة عبر نظام إدارة التعلم (LMS).",
+          "المحاكاة: تدريب آمن على مواقف واقعية أو خطرة، يناسب المهارات الفنية الحرجة.",
+          "الإرشاد المهني: علاقة طويلة المدى لنقل الخبرة وبناء القادة مثل برنامج «طاقات»."
+        ],
+        example: "خدمة عملاء فرع واحد = صفي؛ سياسة جديدة لآلاف الموظفين = إلكتروني؛ أعطال الضغط العالي = محاكاة؛ إعداد مشرف ليكون مديراً = إرشاد مهني."
+      },
+      // lec5
+      {
+        id: "e3", lectureId: "lec5", badge: "سؤال حلّل",
+        title: "أثر غياب المعايير الموحدة والتقييم السنوي الوحيد",
+        prompt: "حلّل أثر غياب المعايير الموحدة والتقييم السنوي الوحيد على عدالة تقييم الأداء.",
+        answer: [
+          "اختلاف المقيمين: كل مدير يقيّم بطريقته فتتفاوت النتائج بين الأقسام.",
+          "ظهور التحيزات: تأثير الهالة، والقرن، والتشابه، ومع التقييم السنوي الوحيد يظهر خطأ الاسترجاع الأخير (Recency Bias).",
+          "النزعة المركزية والتساهل: تجنب الصراع بمنح الجميع تقدير «جيد».",
+          "النتيجة: شعور بغياب العدالة وارتفاع الدوران كما أشار 85% من المغادرين."
+        ],
+        example: "موظفان بأداء متقارب في قسمين؛ مدير الأول متشدد فيمنح «مقبول» والثاني متساهل فيمنح «ممتاز»، فينال الثاني العلاوة وحده."
+      },
+      {
+        id: "e4", lectureId: "lec5", badge: "حالة عملية",
+        title: "شركة «الريادة للاستشارات الإدارية»",
+        prompt: "120 موظفاً، دوران 31% (الطبيعي 12%)، 85% يشكون غياب التقييم العادل، تقييم سنوي ورقي، 78% يحصلون على «جيد»، تكلفة استبدال الموظف 180,000 ريال.\nالمطلوب: (1) التحيزات المنهجية، (2) ملاءمة MBO و360 درجة، (3) تصميم نظام جديد خلال 6 أشهر، (4) حساب الخسارة الحالية وإقناع الإدارة العليا.",
+        answer: [
+          "1. التحيزات: النزعة المركزية وتحيز التساهل (78% «جيد»)، اختلاف المقيمين وتأثير الهالة، وخطأ الاسترجاع الأخير.",
+          "2. ملاءمة MBO و360 درجة: MBO مناسب لشركة استشارية تُقاس نتائجها بالمشاريع والإيرادات؛ و360 درجة مناسب للقيادات بتطبيق تدريجي وسرية وتدريب المقيمين.",
+          "3. نظام 6 أشهر: الشهران 1-2 معايير SMART موحدة؛ الشهر 3 تجريب BARS؛ الشهران 4-5 تقييم 360 للقيادات وMBO للبقية؛ الشهر 6 تدريب المديرين على SBI ومتابعة ربع سنوية.",
+          "4. الخسارة الحالية: 37 مغادراً × 180,000 ≈ 6.6 مليون ريال سنوياً؛ خفض الدوران إلى 18% يوفر نحو 2.7 مليون ريال سنوياً كحجة عائد على الاستثمار (ROI)."
+        ],
+        example: "مقياس BARS للتواصل مع العميل: 5 يرسل تقريراً أسبوعياً ويستبق الأسئلة، 3 يرد خلال يومين، 1 يتأخر وتصله شكاوى."
+      },
+      // lec6
+      {
+        id: "e5", lectureId: "lec6", badge: "سؤال حلّل",
+        title: "خصوصية تسعير الوظائف الإدارية والمهنية",
+        prompt: "حلّل خصوصية تسعير الوظائف الإدارية والمهنية مقارنة بالوظائف التشغيلية.",
+        answer: [
+          "الخصوصية: تعتمد على الحكم المستقل الذي يصعب قياسه، والتركيز على الأداء لا المتطلبات الثابتة، والمنافسة على مواهب نادرة.",
+          "مكونات الأجر: أجر أساسي، مكافآت مرتبطة بالأهداف، حوافز طويلة الأجل (خيارات الأسهم)، وامتيازات.",
+          "الرقابة: تدقق مجالس الإدارة في أجور التنفيذيين بسبب التنظيم الحكومي ونشاط المساهمين وتستعين بمستشارين مستقلين."
+        ],
+        example: "مدير تقنية معلومات ينال أجراً أساسياً قريباً من السوق + مكافأة سنوية للتحول الرقمي + أسهم تستحق على 3 سنوات؛ بينما عامل الإنتاج يُسعّر بأجر ساعة وفق متطلبات ثابتة."
+      },
+      {
+        id: "e6", lectureId: "lec6", badge: "حالة عملية",
+        title: "مستشفى «الشفاء التخصصي»",
+        prompt: "500 موظف، أجر الممرضات أقل 25% من السوق (دوران 35%)، بينما أجر المحاسبين أعلى 15% من السوق.\nالمطلوب: (1) نوع مشكلة العدالة، (2) أولويات خطة الأجور التنافسية، (3) معالجة وضع المحاسبين (Red Circle Rates)، (4) تحديد هدف قابل للقياس للمتابعة.",
+        answer: [
+          "1. نوع المشكلة: خارجية وداخلية معاً (خارجية لانخفاض أجر الممرضات 25% عن السوق، وداخلية لارتفاع أجر المحاسبين فوق التمريض).",
+          "2. الأولويات: مسح رواتب فوري للتمريض، تطبيق طريقة النقاط لتقييم الوظائف، رسم منحنى الأجر الداخلي والخارجي، إنشاء درجات ونطاقات جديدة وتحديثها دورياً.",
+          "3. معالجة المحاسبين (Red Circle Rates): عدم خفض الرواتب الحالية، تجميد الزيادات أو صرف مكافأة لمرة واحدة، أو النقل لوظيفة أعلى قيمة مع الشفافية.",
+          "4. الهدف والمتابعة: خفض دوران التمريض من 35% إلى أقل من 10% خلال عام بمستهدفات ربع سنوية (30% ثم 22% ثم 15% ثم <10%)."
+        ],
+        example: "محاسب راتبه فوق الحد الأعلى لنطاق درجته يبقى راتبه كما هو ويُصرف له مبلغ مقطوع بدل الزيادة السنوية حتى يلحق نطاق الدرجة براتبه."
+      },
+      // lec7
+      {
+        id: "e7", lectureId: "lec7", badge: "سؤال حلّل",
+        title: "أثر انخفاض الوسيلية على الدافعية (نظرية فروم)",
+        prompt: "حلّل أثر انخفاض الوسيلية على الدافعية باستخدام مثال المحاضرة: E=0.8 و V=0.7 وانخفاض I من 0.9 إلى 0.1.",
+        answer: [
+          "قبل الانخفاض: الدافعية = 0.8 × 0.9 × 0.7 = 0.504.",
+          "بعد الانخفاض: الدافعية = 0.8 × 0.1 × 0.7 = 0.056 (انهيار شبه تام في الدافعية).",
+          "السبب: توزيع المكافآت بلا معايير واضحة يفقد الموظف ثقته بأن الأداء سيكافأ.",
+          "العلاج: ربط المكافأة بالأداء بشفافية، ومراعاة تفضيلات الموظفين، والتدريب لرفع التوقع."
+        ],
+        example: "موظف مبيعات قادر على تحقيق الهدف ويرغب في المكافأة، لكنه رأى زميلاً لم يحقق الهدف ونال المكافأة نفسها فانهارت دافعيته."
+      },
+      {
+        id: "e8", lectureId: "lec7", badge: "حالة عملية",
+        title: "شركة «المدار للاتصالات»",
+        prompt: "95% من الموظفين ينالون نفس الزيادة (4%)، دوران المتميزين 18%، رضا العملاء هبط من 82% إلى 71%.\nالمطلوب: (1) المتغير المعطل وفق فروم وإصلاحه، (2) تصميم مصفوفة جدارة من 5 مستويات، (3) حوافز غير مالية لخدمة العملاء، (4) سبب فعاليتها.",
+        answer: [
+          "1. المتغير المعطل: الوسيلية (I) قريبة من الصفر؛ والحل ربط الزيادة بالتقييم بشفافية بفارق لا يقل عن 10% بين الأعلى والأدنى.",
+          "2. مصفوفة الجدارة: متميز 12%، جيد جداً 8%، جيد 5%، مقبول 2%، دون المستوى 0% مع خطة تحسين.",
+          "3. حوافز غير مالية: برنامج «نجم الشهر»، مكافأة فورية عند تقييم 5 نجوم، لوحة بيانات يومية، وتدوير وظيفي للمتميزين.",
+          "4. فعاليتها: في دراسة على 21 فرع مطاعم رفعت الحوافز غير المالية الأرباح 36% مقابل 30% للمالية وحسّنت زمن الخدمة أكثر."
+        ],
+        example: "التقدير العلني لموظف أمام زملائه فور حله مشكلة عميل صعبة يحفز الفريق فوراً بخلاف المكافأة المالية المتأخرة لنهاية العام."
+      },
+      // lec8
+      {
+        id: "e9", lectureId: "lec8", badge: "للنقاش",
+        title: "تطوير المقابلات الوظيفية إلى مقابلات موقفية مهيكلة",
+        prompt: "ناقش من واقع عملك كيف تُجرى المقابلات الوظيفية في مؤسستك؟ وما الأخطاء الشائعة؟ وكيف تحوّلها إلى مقابلة موقفية مهيكلة عادلة؟",
+        answer: [
+          "الوضع الشائع: مقابلات غير مهيكلة يطرح فيها كل مدير أسئلته المفضلة.",
+          "الأخطاء الستة: الانطباعات الأولى، غموض متطلبات الوظيفة، التباين وضغط التوظيف، السلوك غير اللفظي، الخصائص الشخصية، وسلوكيات القائم بالمقابلة.",
+          "التحويل: تحليل الوظيفة، صياغة أسئلة موقفية وسلوكية ومعرفية، وضع إجابات مرجعية (جيدة/متوسطة/ضعيفة)، وتشكيل لجنة تطرح الأسئلة نفسها على الجميع."
+        ],
+        example: "بدل «حدثني عن نفسك» يُسأل مرشحو المحاسبة: «اكتشفت فرقاً في التسوية البنكية قبل الإقفال بيوم، ماذا تفعل؟» وتُقارن الإجابة بإجابة مرجعية."
+      },
+      {
+        id: "e10", lectureId: "lec8", badge: "سؤال قارن",
+        title: "المقارنة بين أنواع المقابلات الأربعة",
+        prompt: "قارن بين المقابلة الموقفية والسلوكية والمرتبطة بالوظيفة والإجهادية.",
+        answer: [
+          "الموقفية: سلوك مفترض في موقف مستقبلي («ماذا كنت ستفعل لو...؟»).",
+          "السلوكية: سلوك فعلي حدث في الماضي («حدثني عن مرة...»)، ويصعب خداعها.",
+          "المرتبطة بالوظيفة: تكشف خبرات سابقة ذات صلة مباشرة بمتطلبات الوظيفة.",
+          "الإجهادية: أسئلة فظة عمداً لكشف تحمل الضغط، وتحتاج قائم مقابلة ماهراً."
+        ],
+        example: "لمشرف خدمة عملاء: موقفية (لو هدد عميل بإلغاء عقده؟)، سلوكية (حدثني عن مرة هدأت عميلاً غاضباً)، مرتبطة بالوظيفة (ما أنظمة الشكاوى التي استخدمتها؟)، إجهادية (لماذا تنقلت بين 3 شركات في سنتين؟)."
+      },
+      // lec9
+      {
+        id: "e11", lectureId: "lec9", badge: "سؤال حلّل",
+        title: "تحليل عبارة «مفهوم الوظيفة يتغير» ونماذج الكفاءات",
+        prompt: "حلّل عبارة «مفهوم الوظيفة يتغير» في ضوء التحول من الأوصاف القائمة على الواجبات إلى نماذج الكفاءات.",
+        answer: [
+          "أسباب التغير: تسطيح الهياكل وتقليص عدد المديرين، وزيادة الأعمال على الموظفين، وتلاشي الحدود بين الوظائف.",
+          "البديل: نماذج الكفاءات تسرد المعرفة والمهارات والسلوكيات المطلوبة بدل سرد الواجبات الجامدة.",
+          "التوظيف: تُستخدم في الاختيار (اختبار الكفاءات)، والتدريب (برامج مبنية على الفجوات)، والتقييم (مقارنة السلوك الفعلي بالمستويات)."
+        ],
+        example: "لمحلل بيانات: بدل سرد «إعداد تقارير»، يحدد نموذج الكفاءات: التفكير التحليلي، إتقان أدوات التحليل، وعرض النتائج بوضوح."
+      },
+      {
+        id: "e12", lectureId: "lec9", badge: "سؤال قارن",
+        title: "المقارنة بين طرق جمع معلومات تحليل الوظيفة",
+        prompt: "قارن بين المقابلة والاستبيان والملاحظة واليوميات في جمع معلومات تحليل الوظيفة.",
+        answer: [
+          "المقابلة: تكشف الأنشطة العرضية والاتصالات غير الرسمية؛ قيدها تشويه المعلومات.",
+          "الاستبيان: سريع وفعال لعدد كبير بتكلفة أقل؛ قيده وقت التطوير والاختبار.",
+          "الملاحظة: تناسب الأنشطة الجسدية القابلة للمراقبة؛ قيدها رد الفعل وعدم ملاءمتها للعمل الذهني.",
+          "اليوميات: ترصد التوزيع الفعلي للوقت على المهام؛ قيدها الاعتماد على التزام العامل بالتدوين. (التوصية: الجمع بين أكثر من طريقة)."
+        ],
+        example: "لتحليل وظيفة ممرضة طوارئ يُجمع بين المقابلة والملاحظة واليوميات؛ أما مئات موظفي مركز الاتصال فيناسبهم الاستبيان."
+      },
+      // lec10
+      {
+        id: "e13", lectureId: "lec10", badge: "سؤال حلّل",
+        title: "دور نظم العمل عالية الأداء (HPWS) في المنظمات الخدمية",
+        prompt: "حلّل كيف تسهم نظم العمل عالية الأداء (HPWS) في رفع إنتاجية المنظمات الخدمية.",
+        answer: [
+          "المفهوم: حزمة من سبع ممارسات تعمل معاً (انتقاء دقيق، تدريب مستمر، أجور مجزية، مشاركة في القرار، فرق ذاتية الإدارة، تقييم قائم على الأهداف...).",
+          "الأثر: رفعت الإنتاجية بنحو 15% في مصانع الصلب الأمريكية.",
+          "الخدمات: تنفع خصوصاً الفنادق والمستشفيات لأن جودة الخدمة تعتمد على الأفراد.",
+          "الشرط: تطبيق الممارسات معاً كحزمة متكاملة لا ممارسة منفردة."
+        ],
+        example: "فندق يختار موظفي الاستقبال بمقابلات موقفية، يدربهم، يمنحهم صلاحية تعويض النزيل الغاضب فوراً، ويربط مكافآتهم بتقييمات النزلاء."
+      },
+      {
+        id: "e14", lectureId: "lec10", badge: "سؤال قارن",
+        title: "المقارنة بين مستويات الاستراتيجية الثلاثة",
+        prompt: "قارن بين استراتيجية الشركة والاستراتيجية التنافسية والاستراتيجية الوظيفية.",
+        answer: [
+          "استراتيجية الشركة: تحدد الأنشطة التي تدخلها الشركة وأيها تتوسع فيه (تركيز، تنويع، تكامل رأسي، توسع جغرافي، تقليص).",
+          "الاستراتيجية التنافسية: تحدد كيف تتفوق الشركة في سوقها (قيادة التكلفة، التمايز، التركيز).",
+          "الاستراتيجية الوظيفية: تحدد ما تفعله كل إدارة (الموارد البشرية، التسويق، العمليات) لدعم الاستراتيجية التنافسية."
+        ],
+        example: "شركة أغذية: استراتيجية الشركة (التوسع للخليج)، التنافسية (التمايز بمنتجات صحية)، الوظيفية للموارد البشرية (استقطاب خبراء تغذية وتدريب البحث والتطوير)."
+      },
+      // lec11
+      {
+        id: "e15", lectureId: "lec11", badge: "للنقاش",
+        title: "دور المدير في إدارة المسار المهني وعدالة الترقية",
+        prompt: "ناقش من واقع عملك دور المدير موجّهاً ومرشداً في إدارة المسار المهني لموظفيه، وكيف تضمن العدالة والشفافية في قرارات الترقية وتتجنب «السقف الزجاجي».",
+        answer: [
+          "الإطار النظري: إدارة المسار المهني مسؤولية مشتركة بين الموظف والمدير وصاحب العمل.",
+          "المدير موجّهاً: يجري مناقشات دورية للمسار، ويربطها بتقييم الأداء، ويستخدم خطط التطوير الفردية والتدوير الوظيفي والإرشاد.",
+          "قرارات الترقية الأربعة: الأقدمية أم الكفاءة، قياس الكفاءة بمصفوفة المربعات التسعة (9-Box Grid)، الترقية الرسمية أم غير الرسمية، والرأسية أم الأفقية.",
+          "العدالة والشفافية: معايير معلنة وموحدة وتكافؤ الفرص والعمل المرن كما في تجربة ديلويت التي مكّنت الأمهات من الترقي."
+        ],
+        example: "مدير يعقد لقاءً نصف سنوي للمسار، ويعلن عن المناصب داخلياً بمعايير مكتوبة وتقيّم اللجنة المرشحين بمصفوفة 9-Box Grid."
+      },
+      {
+        id: "e16", lectureId: "lec11", badge: "سؤال حلّل",
+        title: "الفرق بين الترقية الرأسية والأفقية وأثرهما على الاحتفاظ",
+        prompt: "حلّل الفرق بين الترقية الرأسية والأفقية، وأثر كل منهما على الاحتفاظ بالكفاءات.",
+        answer: [
+          "الرأسية: الصعود في السلم الوظيفي بمسؤولية وسلطة أعلى، وهي محدودة العدد.",
+          "الأفقية: نقل إلى دور جديد بالمستوى نفسه يوسع الخبرة والمهارات.",
+          "الأثر: الأفقية تتيح نمواً مستمراً حين تقل المناصب العليا، فتقلل الإحباط والمغادرة.",
+          "الشرط: ربطها بخطة تطوير ومسار وظيفي واضح."
+        ],
+        example: "محاسب لا تتوفر له ترقية قريبة لأن منصب المدير مشغول، فيُنقل إلى المراجعة الداخلية بالمستوى نفسه ليكتسب خبرة تؤهله لاحقاً لمنصب مدير مالي."
+      }
+    ];
+
+    // =========================================================================
+    // 2. حالة التطبيق (Application State)
+    // =========================================================================
+    let studentName = localStorage.getItem("osama_bus612_student") || "";
+    let currentLectureFilter = "all";
+    let filteredQuestions = [...OBJECTIVE_QUESTIONS];
+    let currentIndex = 0;
+    // تخزين إجابات الطالب: { questionId: selectedOptionIndex }
+    let userAnswers = {};
+
+    // =========================================================================
+    // 3. عناصر الواجهة والأدوات المساعدة
+    // =========================================================================
+    const toastBox = document.getElementById("toast-box");
+    function showToast(msg) {
+      toastBox.textContent = msg;
+      toastBox.classList.remove("hidden");
+      clearTimeout(window._toastTimer);
+      window._toastTimer = setTimeout(() => {
+        toastBox.classList.add("hidden");
+      }, 2800);
+    }
+
+    function getLectureTitle(lecId) {
+      const found = LECTURES.find(l => l.id === lecId);
+      return found ? found.title : "";
+    }
+
+    // =========================================================================
+    // 4. إدارة اسم الطالب والتبويبات
+    // =========================================================================
+    const nameInput = document.getElementById("student-name-input");
+    const saveNameBtn = document.getElementById("save-name-btn");
+    const studentGreeting = document.getElementById("student-greeting");
+
+    function updateStudentGreeting() {
+      if (studentName.trim()) {
+        nameInput.value = studentName;
+        studentGreeting.textContent = `أهلاً بك يا ${studentName} — بالتوفيق في اختبارك!`;
+        studentGreeting.classList.remove("hidden");
+      } else {
+        studentGreeting.classList.add("hidden");
+      }
+    }
+    updateStudentGreeting();
+
+    saveNameBtn.addEventListener("click", () => {
+      studentName = nameInput.value.trim();
+      localStorage.setItem("osama_bus612_student", studentName);
+      updateStudentGreeting();
+      showToast(studentName ? `تم حفظ الاسم: ${studentName}` : "تم مسح الاسم");
+    });
+
+    // التبويبات
+    document.querySelectorAll(".tab-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        const target = btn.getAttribute("data-tab");
+        document.querySelectorAll(".tab-btn").forEach(b => {
+          b.classList.remove("bg-[#0F2537]", "text-white", "shadow-sm");
+          b.classList.add("bg-slate-100", "text-[#0F2537]");
+        });
+        btn.classList.remove("bg-slate-100", "text-[#0F2537]");
+        btn.classList.add("bg-[#0F2537]", "text-white", "shadow-sm");
+
+        document.querySelectorAll(".tab-panel").forEach(p => p.classList.add("hidden"));
+        document.getElementById(`tab-${target}`).classList.remove("hidden");
+      });
+    });
+
+    // تعبئة قوائم المحاضرات
+    const quizSelect = document.getElementById("quiz-lecture-select");
+    const essaySelect = document.getElementById("essay-lecture-filter");
+    LECTURES.forEach(lec => {
+      const opt1 = document.createElement("option");
+      opt1.value = lec.id;
+      opt1.textContent = `${lec.title} (6 أسئلة)`;
+      quizSelect.appendChild(opt1);
+
+      const opt2 = document.createElement("option");
+      opt2.value = lec.id;
+      opt2.textContent = `${lec.title} (سؤالان)`;
+      essaySelect.appendChild(opt2);
+    });
+
+    // =========================================================================
+    // 5. منطق الاختبار التفاعلي
+    // =========================================================================
+    const qLectureBadge = document.getElementById("q-lecture-badge");
+    const qTypeBadge = document.getElementById("q-type-badge");
+    const qText = document.getElementById("q-text");
+    const qOptions = document.getElementById("q-options");
+    const qFeedback = document.getElementById("q-feedback");
+    const qFeedbackTitle = document.getElementById("q-feedback-title");
+    const qFeedbackExplanation = document.getElementById("q-feedback-explanation");
+    const prevQBtn = document.getElementById("prev-q-btn");
+    const nextQBtn = document.getElementById("next-q-btn");
+    const qNavGrid = document.getElementById("q-nav-grid");
+    const certArea = document.getElementById("certificate-area");
+    const quizCardContainer = document.getElementById("quiz-card-container");
+
+    function updateStats() {
+      let correct = 0;
+      let wrong = 0;
+      let answered = 0;
+      filteredQuestions.forEach(q => {
+        if (userAnswers[q.id] !== undefined) {
+          answered++;
+          if (userAnswers[q.id] === q.correct) correct++;
+          else wrong++;
+        }
+      });
+
+      document.getElementById("live-correct").textContent = correct;
+      document.getElementById("live-wrong").textContent = wrong;
+      document.getElementById("live-answered").textContent = `${answered} / ${filteredQuestions.length}`;
+      document.getElementById("quiz-progress-text").textContent =
+        `السؤال ${currentIndex + 1} من ${filteredQuestions.length}`;
+
+      const pct = filteredQuestions.length ? Math.round((answered / filteredQuestions.length) * 100) : 0;
+      document.getElementById("quiz-progress-bar").style.width = `${pct}%`;
+    }
+
+    function renderNavGrid() {
+      qNavGrid.innerHTML = "";
+      filteredQuestions.forEach((q, idx) => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.textContent = idx + 1;
+        let cls = "w-9 h-9 rounded-lg text-xs font-extrabold transition border ";
+        const ans = userAnswers[q.id];
+        if (ans !== undefined) {
+          cls += ans === q.correct
+            ? "bg-emerald-500 text-white border-emerald-600 "
+            : "bg-rose-500 text-white border-rose-600 ";
+        } else {
+          cls += "bg-slate-100 text-[#0F2537] border-slate-200 hover:bg-slate-200 ";
+        }
+        if (idx === currentIndex) {
+          cls += "ring-2 ring-[#D97706] ring-offset-1 scale-105";
+        }
+        btn.className = cls;
+        btn.addEventListener("click", () => {
+          currentIndex = idx;
+          certArea.classList.add("hidden");
+          quizCardContainer.classList.remove("hidden");
+          renderQuestion();
+        });
+        qNavGrid.appendChild(btn);
+      });
+    }
+
+    function renderQuestion() {
+      const q = filteredQuestions[currentIndex];
+      if (!q) return;
+
+      qLectureBadge.textContent = getLectureTitle(q.lectureId);
+      qTypeBadge.textContent = q.type;
+      qText.textContent = `${currentIndex + 1}. ${q.question}`;
+
+      const selected = userAnswers[q.id];
+      const isAnswered = selected !== undefined;
+
+      qOptions.innerHTML = "";
+      q.options.forEach((optText, idx) => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.disabled = isAnswered;
+
+        let base = "w-full text-right px-4 py-3.5 rounded-xl border-2 text-sm sm:text-base font-bold transition flex items-center justify-between gap-3 ";
+        if (!isAnswered) {
+          base += "bg-slate-50 border-slate-200 hover:border-[#0E7490] hover:bg-cyan-50/40 text-[#0F2537] cursor-pointer";
+        } else {
+          if (idx === q.correct) {
+            base += "bg-emerald-50 border-emerald-500 text-emerald-900";
+          } else if (idx === selected && selected !== q.correct) {
+            base += "bg-rose-50 border-rose-500 text-rose-900";
+          } else {
+            base += "bg-slate-50 border-slate-200 text-slate-400 opacity-75";
+          }
+        }
+
+        btn.className = base;
+        let icon = "";
+        if (isAnswered && idx === q.correct) icon = `<span class="text-emerald-600 text-lg">✔</span>`;
+        else if (isAnswered && idx === selected && selected !== q.correct) icon = `<span class="text-rose-600 text-lg">✘</span>`;
+
+        btn.innerHTML = `<span>${optText}</span>${icon}`;
+        btn.addEventListener("click", () => {
+          userAnswers[q.id] = idx;
+          renderQuestion();
+        });
+        qOptions.appendChild(btn);
+      });
+
+      // التغذية الراجعة
+      if (isAnswered) {
+        const isRight = selected === q.correct;
+        qFeedback.classList.remove("hidden", "bg-emerald-50", "border-emerald-300", "text-emerald-900", "bg-rose-50", "border-rose-300", "text-rose-900");
+        if (isRight) {
+          qFeedback.classList.add("bg-emerald-50", "border-emerald-300", "text-emerald-900");
+          qFeedbackTitle.textContent = "✅ إجابة صحيحة! أحسنت.";
+        } else {
+          qFeedback.classList.add("bg-rose-50", "border-rose-300", "text-rose-900");
+          qFeedbackTitle.textContent = `❌ إجابة غير صحيحة — الإجابة الصحيحة هي: ${q.options[q.correct]}`;
+        }
+        qFeedbackExplanation.textContent = `التعليل النموذجي: ${q.explanation}`;
+      } else {
+        qFeedback.classList.add("hidden");
+      }
+
+      prevQBtn.disabled = currentIndex === 0;
+      nextQBtn.disabled = currentIndex === filteredQuestions.length - 1;
+
+      updateStats();
+      renderNavGrid();
+    }
+
+    prevQBtn.addEventListener("click", () => {
+      if (currentIndex > 0) {
+        currentIndex--;
+        renderQuestion();
+      }
+    });
+
+    nextQBtn.addEventListener("click", () => {
+      if (currentIndex < filteredQuestions.length - 1) {
+        currentIndex++;
+        renderQuestion();
+      }
+    });
+
+    quizSelect.addEventListener("change", () => {
+      currentLectureFilter = quizSelect.value;
+      filteredQuestions = currentLectureFilter === "all"
+        ? [...OBJECTIVE_QUESTIONS]
+        : OBJECTIVE_QUESTIONS.filter(q => q.lectureId === currentLectureFilter);
+      currentIndex = 0;
+      certArea.classList.add("hidden");
+      quizCardContainer.classList.remove("hidden");
+      renderQuestion();
+    });
+
+    document.getElementById("restart-quiz-btn").addEventListener("click", () => {
+      filteredQuestions.forEach(q => delete userAnswers[q.id]);
+      currentIndex = 0;
+      certArea.classList.add("hidden");
+      quizCardContainer.classList.remove("hidden");
+      renderQuestion();
+      showToast("تمت إعادة الاختبار بنجاح");
+    });
+
+    // عرض النتيجة والشهادة
+    document.getElementById("finish-quiz-btn").addEventListener("click", () => {
+      let correct = 0;
+      filteredQuestions.forEach(q => {
+        if (userAnswers[q.id] === q.correct) correct++;
+      });
+      const total = filteredQuestions.length;
+      const pct = total ? Math.round((correct / total) * 100) : 0;
+
+      let grade = "يحتاج مراجعة";
+      if (pct >= 90) grade = "ممتاز 🌟";
+      else if (pct >= 80) grade = "جيد جداً 👏";
+      else if (pct >= 70) grade = "جيد 👍";
+      else if (pct >= 60) grade = "مقبول";
+
+      const scopeText = currentLectureFilter === "all"
+        ? "الاختبار الشامل (جميع المحاضرات — 48 سؤالاً)"
+        : getLectureTitle(currentLectureFilter);
+
+      document.getElementById("cert-student-name").textContent = studentName || "طالب / طالبة متميز";
+      document.getElementById("cert-scope").textContent = scopeText;
+      document.getElementById("cert-score").textContent = `${correct} / ${total}`;
+      document.getElementById("cert-percent").textContent = `${pct}%`;
+      document.getElementById("cert-grade").textContent = grade;
+      document.getElementById("cert-date").textContent = `تاريخ الإنجاز: ${new Date().toLocaleDateString("ar-SA", { year: "numeric", month: "long", day: "numeric" })}`;
+
+      quizCardContainer.classList.add("hidden");
+      certArea.classList.remove("hidden");
+      certArea.scrollIntoView({ behavior: "smooth", block: "start" });
+    });
+
+    document.getElementById("back-to-quiz-btn").addEventListener("click", () => {
+      certArea.classList.add("hidden");
+      quizCardContainer.classList.remove("hidden");
+    });
+
+    document.getElementById("print-cert-btn").addEventListener("click", () => {
+      window.print();
+    });
+
+    document.getElementById("copy-result-btn").addEventListener("click", () => {
+      const name = document.getElementById("cert-student-name").textContent;
+      const scope = document.getElementById("cert-scope").textContent;
+      const score = document.getElementById("cert-score").textContent;
+      const pct = document.getElementById("cert-percent").textContent;
+      const grade = document.getElementById("cert-grade").textContent;
+      const text = `🎓 نتيجة اختبار منصة مهندس أسامة (BUS 612)\nالطالب: ${name}\nالنطاق: ${scope}\nالدرجة: ${score} (${pct})\nالتقدير: ${grade}`;
+
+      const temp = document.createElement("textarea");
+      temp.value = text;
+      document.body.appendChild(temp);
+      temp.select();
+      document.execCommand("copy");
+      document.body.removeChild(temp);
+      showToast("تم نسخ ملخص النتيجة بنجاح!");
+    });
+
+    // =========================================================================
+    // 6. منطق الأسئلة المقالية والحالات العملية
+    // =========================================================================
+    const essaysList = document.getElementById("essays-list");
+
+    function renderEssays(filterId = "all") {
+      const items = filterId === "all"
+        ? ESSAY_QUESTIONS
+        : ESSAY_QUESTIONS.filter(e => e.lectureId === filterId);
+
+      essaysList.innerHTML = "";
+      items.forEach((item, idx) => {
+        const card = document.createElement("div");
+        card.className = "bg-white rounded-2xl p-5 sm:p-6 shadow-sm border border-slate-200 space-y-4";
+
+        const pointsHtml = item.answer.map(p => `<li class="leading-relaxed">${p}</li>`).join("");
+
+        card.innerHTML = `
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <span class="px-3 py-1 rounded-lg bg-[#0F2537]/5 text-[#0F2537] text-xs font-extrabold">${getLectureTitle(item.lectureId)}</span>
+            <span class="px-3 py-1 rounded-lg bg-amber-50 text-[#D97706] border border-amber-200 text-xs font-extrabold">${item.badge}</span>
+          </div>
+          <h3 class="text-base sm:text-lg font-black text-[#0F2537]">${idx + 1}. ${item.title}</h3>
+          <p class="text-sm text-slate-700 leading-relaxed whitespace-pre-line bg-slate-50 p-4 rounded-xl border border-slate-200 font-medium">${item.prompt}</p>
+          <div>
+            <label class="block text-xs font-bold text-slate-500 mb-1.5">مساحة التدريب (اكتب إجابتك هنا للمقارنة):</label>
+            <textarea rows="3" placeholder="اكتب ملخص إجابتك هنا قبل عرض الإجابة النموذجية..." class="w-full rounded-xl border border-slate-300 bg-white px-4 py-3 text-sm text-[#0F2537] focus:outline-none focus:ring-2 focus:ring-[#0E7490]"></textarea>
+          </div>
+          <div>
+            <button type="button" class="toggle-essay-btn px-4 py-2.5 rounded-xl bg-[#0E7490] hover:bg-[#0B5E75] text-white text-xs sm:text-sm font-bold transition shadow-sm">
+              👁️ عرض الإجابة النموذجية والمثال التوضيحي
+            </button>
+          </div>
+          <div class="essay-answer hidden p-4 sm:p-5 rounded-2xl bg-cyan-50/70 border border-cyan-200 space-y-3 fade-in">
+            <h4 class="text-sm font-black text-[#0F2537]">📌 عناصر الإجابة النموذجية:</h4>
+            <ul class="list-disc list-inside space-y-1.5 text-sm text-slate-800 font-medium">${pointsHtml}</ul>
+            <div class="p-3.5 rounded-xl bg-white border border-amber-200">
+              <span class="text-xs font-extrabold text-[#D97706] block mb-1">💡 مثال توضيحي:</span>
+              <p class="text-sm text-slate-700 font-medium leading-relaxed">${item.example}</p>
+            </div>
+          </div>
+        `;
+
+        const toggleBtn = card.querySelector(".toggle-essay-btn");
+        const answerBox = card.querySelector(".essay-answer");
+        toggleBtn.addEventListener("click", () => {
+          const isHidden = answerBox.classList.contains("hidden");
+          answerBox.classList.toggle("hidden");
+          toggleBtn.textContent = isHidden
+            ? "🙈 إخفاء الإجابة النموذجية"
+            : "👁️ عرض الإجابة النموذجية والمثال التوضيحي";
+        });
+
+        essaysList.appendChild(card);
+      });
+    }
+
+    essaySelect.addEventListener("change", () => renderEssays(essaySelect.value));
+
+    // =========================================================================
+    // 7. منطق دليل المختصرات والمصطلحات
+    // =========================================================================
+    const glossaryGrid = document.getElementById("glossary-grid");
+    const glossarySearch = document.getElementById("glossary-search");
+
+    function renderGlossary(query = "") {
+      const q = query.trim().toLowerCase();
+      const list = GLOSSARY_DATA.filter(item =>
+        item.term.toLowerCase().includes(q) ||
+        item.full.toLowerCase().includes(q) ||
+        item.ar.toLowerCase().includes(q)
+      );
+
+      glossaryGrid.innerHTML = "";
+      if (!list.length) {
+        glossaryGrid.innerHTML = `<div class="col-span-full text-center py-10 text-slate-400 font-bold">لا توجد نتائج مطابقة لبحثك.</div>`;
+        return;
+      }
+
+      list.forEach(item => {
+        const card = document.createElement("div");
+        card.className = "bg-white rounded-2xl p-4 sm:p-5 shadow-sm border border-slate-200 hover:border-[#0E7490] transition flex flex-col justify-between gap-2";
+        card.innerHTML = `
+          <div class="flex items-start justify-between gap-3">
+            <span dir="ltr" class="inline-block px-3 py-1 rounded-lg bg-[#0F2537] text-[#FCD34D] text-sm font-black tracking-wide">${item.term}</span>
+            <span dir="ltr" class="text-xs font-bold text-[#0E7490] text-left">${item.full}</span>
+          </div>
+          <p class="text-sm font-bold text-[#0F2537] mt-1 leading-relaxed">${item.ar}</p>
+        `;
+        glossaryGrid.appendChild(card);
+      });
+    }
+
+    glossarySearch.addEventListener("input", e => renderGlossary(e.target.value));
+
+    // التشغيل الأولي
+    renderQuestion();
+    renderEssays("all");
+    renderGlossary("");
+  </script>
+</body>
+</html>
